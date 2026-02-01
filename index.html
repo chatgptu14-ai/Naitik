@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Naitik 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #fde2ff, #cdb4ff);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  color: rgba(255,105,180,0.6);
+  animation: float 7s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(110vh) scale(1); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.6); opacity: 0; }
+}
+
+/* card */
+.card {
+  width: 340px;
+  padding: 45px 35px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(18px);
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.card:hover {
+  transform: scale(1.04);
+}
+
+.title {
+  font-size: 1.9rem;
+  color: #6a0572;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #6a0572;
+  opacity: 0.7;
+}
+
+/* typing area */
+.message {
+  margin-top: 25px;
+  font-size: 1.25rem;
+  color: #2d033b;
+  line-height: 1.6;
+  min-height: 220px;
+}
+
+.cursor {
+  display: inline-block;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.tap {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: #6a0572;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- music -->
+<audio id="music">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9f7a6c41d1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- floating hearts -->
+<script>
+for (let i = 0; i < 24; i++) {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💗";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (14 + Math.random()*22) + "px";
+  h.style.animationDelay = Math.random() * 6 + "s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="card" onclick="startGift()">
+  <div class="title">🎁 For You</div>
+  <div class="subtitle">tap gently</div>
+
+  <div class="message" id="text"></div>
+  <div class="tap">(tap the card)</div>
+</div>
+
+<script>
+const lines = [
+  "Happy birthday to my favourite boy 💕",
+  "",
+  "Naitik ✨",
+  "",
+  "May this year all your dreams come true 🌸",
+  "",
+  "Live long 💫",
+  "Enjoy your day 🎂"
+];
+
+let line = 0, char = 0;
+const speed = 45;
+let started = false;
+
+function startGift() {
+  if (started) return;
+  started = true;
+  document.getElementById("music").play();
+  typeLine();
+}
+
+function typeLine() {
+  if (line >= lines.length) return;
+
+  const textBox = document.getElementById("text");
+
+  if (char < lines[line].length) {
+    textBox.innerHTML += lines[line].charAt(char);
+    char++;
+    setTimeout(typeLine, speed);
+  } else {
+    textBox.innerHTML += "<br>";
+    char = 0;
+    line++;
+    setTimeout(typeLine, 500);
+  }
+}
+</script>
+
+</body>
+</html>
